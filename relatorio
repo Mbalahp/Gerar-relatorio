@@ -1,0 +1,14 @@
+ public function report()
+    {
+        $products = Products::with('supplier')->orderBy('name')->get();
+
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(view('admin.products.report', ['products' => $products])->render(), 'UTF-8');
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="relatorios.pdf"',
+        ]);
+    }
